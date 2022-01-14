@@ -1,1 +1,1 @@
-Welcome to the SWATshiny wiki!
+Welcome to the R-SWAT wiki!
