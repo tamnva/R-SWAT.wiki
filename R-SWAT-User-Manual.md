@@ -27,4 +27,5 @@
     runApp("RSWAT_folder")
 ```
 
-## General procedure for using R-SWAT
+## R-SWAT interface
+###
