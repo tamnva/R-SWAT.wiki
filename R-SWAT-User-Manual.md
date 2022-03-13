@@ -28,9 +28,11 @@
 ```
 
 ## 2. Introduction to R-SWAT interface
-   Insert figure here
+   Insert 
 
-## 3. Parameter sensitivity with R-SWAT
+## 3. Illustrative examples
+   All of the required data to reproduce these example are in [this folder](https://github.com/tamnva/SWATshiny/tree/master/data)
+### 3. Parameter sensitivity with R-SWAT
 - Step 1: General setting (as shown in the figure below)
 - Step 2: Parameter sampling
 - 
