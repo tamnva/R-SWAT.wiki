@@ -28,4 +28,9 @@
 ```
 
 ## 2. Introduction to R-SWAT interface
-###
+   Insert figure here
+
+## 3. Parameter sensitivity with R-SWAT
+- Step 1: General setting (as shown in the figure below)
+- Step 2: Parameter sampling
+- 
