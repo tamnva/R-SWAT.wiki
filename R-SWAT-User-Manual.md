@@ -44,6 +44,4 @@
 ### 3.1. Parameter calibration with R-SWAT
 **Problem description**: Perform parameter calibration for streamflow at the catchment outlet using the Sequential Uncertainty Fitting Algorithm (SUFI‐2)  approach. The parameters which will be optimized are GW_DELAY.gw, CN2.mgt, and SOL_K.sol, observed streamflow at the catchment outlet is [./data/obs_var_1.txt ](https://github.com/tamnva/SWATshiny/tree/master/data).
 
-<p align="center">
-  <img src="data/figures/RSWAT.gif" width=100% title="hover text">
-</p>
+![Test](https://github.com/tamnva/SWATshiny/blob/master/data/figures/RSWAT.gif)
