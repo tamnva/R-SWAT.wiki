@@ -15,7 +15,7 @@ Recommend for the first time you use *R-SWAT*, only steps 6 is required for the 
 - Steps 1-2: identical to Steps 1-2 in the first approach. These steps are optional, required only if R and RStudio has not been installed
 - Step 3: Open R (or RStudio) and run the following commands
 
-```  # Load shiny package
+```  R
 # Load shiny package (if you have not installed shiny, please install it using install.packages("shiny") )
 library(shiny)
 
@@ -28,7 +28,7 @@ Not recommend for the first time using R-SWAT, only step 5 is required for the n
 - Step 1-4: identical to Steps 1-2 in the first approach. These steps are optional, required only if R and RStudio has not been installed or R-SWAT has not been download to your local computer.
 - Step 5: Open R and run the following commands
 
-```  # Load shiny package
+```  R
 # Load shiny package (if you have not installed shiny, please install it using install.packages("shiny") )
 library(shiny)
 
