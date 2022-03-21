@@ -14,6 +14,8 @@
 
 [go](http://stackoverflow.com){:target="_blank" rel="noopener"}
 
+[Stackoverflow The Key](https://stackoverflow.blog/2021/03/31/the-key-copy-paste/){:target="_blank" rel="noopener"}
+
 Recommend for the first time you use *R-SWAT*, only steps 6 is required for the next time you run *R-SWAT*.
 
 - Step 1: Install **[R version > 4.1.1](https://cran.r-project.org/bin/windows/base/)** or newer version (If you use old version of R this **might NOT** work). 
