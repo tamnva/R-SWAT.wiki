@@ -58,71 +58,15 @@ runApp("RSWAT_folder")
 
 **Problem description**: Same as 2.1.1. but using xx approach from the [sensobol](https://cran.r-project.org/web/packages/sensobol/index.html) package
 
-**General procedure**: Add package 'sensobol' to the file "[loadPackages.R](https://github.com/tamnva/R-SWAT/blob/master/R/loadPackages.R)" &rarr; General Setting &rarr; Parameter sampling  &rarr; Objective function &rarr; Run SWAT &rarr; Sensitivity analysis
+**General procedure**: [Add package 'sensobol' to the file "loadPackages.R"](Figures/sensitivity/Fig_31.png) &rarr; [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_31.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png) &rarr; [4.2. Sensitivity analysis](Figures/sensitivity/Fig_32.png)
 
-**Detailed setup**:
-
-- Step 1: Add package '*sensobol*' to the *requiredPackages* in the file "[*loadPackages.R*](https://github.com/tamnva/R-SWAT/blob/master/R/loadPackages.R)" :
-
-```  R
-requiredPackages <- c('foreach',         # version >= 1.5.2
-                      'doParallel',      # version >= 1.0.17     
-                      'lhs',             # version >= 1.1.4
-                      'plotly',          # version >= 4.10.0
-                      'ggplot2',         # version >= 3.3.5
-                      'rgdal',           # version >= 1.5-28
-                      'raster',          # version >= 3.5-15 
-                      'shiny',           # version >= 1.7.1
-                      'shinydashboard',  # version >= 0.7.2
-                      'shinyFiles',      # version >= 0.9.1
-                      'tippy',           # version >= 0.1.0
-                      'excelR',          # version >= 0.4.0
-                      'sensitivity',     # version >= 1.27.0
-                      'boot',            # version >= 1.3-24
-                      'optimization',    # version >= 1.0-9  
-                      'hydroPSO',        # version >= 0.5-1
-                      'nloptr',          # version >= 2.0.0
-                      'sensobol'
-                      )
-```
-
-- Step 2: General setting (same as 2.1.1)
-- Step 3: Parameter sampling
-
-<p align="center">
-  <img src="Figures/sensitivity/Fig_31.png" width=100% title="hover text">
-</p>
 
 The input R commands can be copied from the text below
 
 ```  R
-sensCaliObject <- SWAT(convertRange(sobol_matrices(N = 4, params = paste("X", 1:nParam, sep = "")), minCol, maxCol))
-
+sensCaliObject <- SWAT(convertRange(sobol_matrices(N =4, params = paste("X", 1:nParam, sep = "")), minCol, maxCol))
 sobol_indices(Y = sensCaliObject, N = 4, params = paste("X", 1:nParam, sep = ""))$results
 ```
-
-We used keywords to pass user setting with *R-SWAT* to the sensitivity function
-
-| Keywords       | Description                                                  |
-| -------------- | ------------------------------------------------------------ |
-| SWAT           | R-SWAT function, run SWAT with specific parameter set(s) and return the objective function defined in Step 4 |
-| *convertRange* | *R-SWAT* command to convert the parameter sets in form of matrix (each row is a parameter set, each column is a specific parameter) with values varies from 0 to 1 to the user-defined parameter range |
-| minCol         | a vector of minimum parameter range (length = number of parameters) |
-| maxCol         | a vector of maximum parameter range (length = number of parameters) |
-| nParam         | number of parameters subjected to sensitivity analysis       |
-
-
-- Step 4: Objective function (same as 2.1.1)
-
-- Step 5: Run SWAT (same as 2.1.1)
-
-- Step 6: Sensitivity analysis (please see the )
-
-  <p align="center">
-    <img src="Figures/sensitivity/Fig_32.png" width=100% title="hover text">
-  </p>
-
-
 
 ### 2.2. Parameter calibration 
 
