@@ -91,7 +91,7 @@ runApp("RSWAT_folder")
 
   
   
-- **Step 2**: *Parameter sampling. The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data)*
+- **Step 2**: *Parameter sampling. The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT.wiki/tree/master/parameter_range.csv)*
 
   <p align="center">
     <img src="Figures/sensitivity/Fig_21.png" width=100% title="hover text">
