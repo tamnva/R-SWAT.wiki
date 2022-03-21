@@ -1,5 +1,9 @@
 ## 1. Launch R-SWAT interface
 ### 1.1. First approach: 
+[RStudio](Figures/calibration/Fig_13.png)
+<a href="Figures/calibration/Fig_13.png" target="_blank">This is figure 1.</a>
+
+
 Recommend for the first time you use *R-SWAT*, only steps 6 is required for the next time you run *R-SWAT*.
 
 - Step 1: Install **[R version > 4.1.1](https://cran.r-project.org/bin/windows/base/)** or newer version (If you use old version of R this **might NOT** work). 
@@ -219,7 +223,7 @@ We used keywords to pass user setting with *R-SWAT* to the sensitivity function
 
 **General procedure**: 1. General Setting &rarr; 2. Parameter sampling  &rarr; 4.1. Objective function &rarr; 3. Run SWAT&rarr; 4.2. Optimization/Uncertainty
 
-[RStudio](Figures/calibration/Fig_13.png)
+
 
 
 
