@@ -58,7 +58,7 @@ runApp("RSWAT_folder")
 - Step 2: *Parameter sampling with "Sensi_Cali(uniform_Latin_Hypercube_Sampling". The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data) and paste to the Table in this Figure. Rows and columns can be added/removed if required.*
 
   <p align="center">
-    <img src="Figures/sensitivity/Fig_2.png" width=100% title="hover text">
+    <img src="Figures/sensitivity/Fig_2_1.png" width=100% title="hover text">
   </p>
 
 - Step 3: *Run SWAT. Here we need to define model output for extraction, which is streamflow at the catchment outlet (in the file 'watout.dat' and column 4)*
