@@ -1,6 +1,10 @@
 ## 1. Launch R-SWAT interface
 ### 1.1. First approach: 
-[RStudio](Figures/calibration/Fig_13.png)
+[RStudio](Figures/calibration/Fig_13.png){target="_blank"}
+
+[Go to application](https://www.facebook.com/){target="_blank"}
+
+
 <a href="Figures/calibration/Fig_13.png" target="_blank">This is figure 1.</a>
 
 
