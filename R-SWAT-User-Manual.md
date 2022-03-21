@@ -6,6 +6,8 @@
 
 <a href="https://shiny.rstudio.com/" target="_blank"><span style="color: blue;">shiny</span></a> package) 
 
+[go](http://stackoverflow.com){:target="_blank"}
+
 <a href="Figures/calibration/Fig_13.png" target="_blank">This is figure 1.</a>
 
 <a href="https://www.facebook.com/" target="_blank">example</a>
