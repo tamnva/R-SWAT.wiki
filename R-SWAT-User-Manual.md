@@ -52,33 +52,7 @@ runApp("RSWAT_folder")
 
 **Problem description**: Same as 2.2.1. but using Morris's Elementary Effects Screening Method ([Morris, 1991](https://doi.org/10.2307/1269043 ); [Campolongo et al., 2007](https://doi.org/10.1016/j.envsoft.2006.10.004); [Iooss et al., 2021](https://cran.r-project.org/web/packages/sensitivity/sensitivity.pdf)).
 
-**General procedure**: 1. General Setting &rarr; 2. Parameter sampling  &rarr; 4.1. Objective function &rarr; 3. Run SWAT &rarr; 4.2. Sensitivity analysis
-
-**Detailed setup**:
-
-- **Step 1**: *General setting* (same as 2.1.1)
-
-  
-  
-- **Step 2**: *Parameter sampling. The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data)*
-
-  <p align="center">
-    <img src="Figures/sensitivity/Fig_21.png" width=100% title="hover text">
-  </p>
-
-- **Step 3**: *Objective function (same as 2.1.1)*
-
-  
-  
-- **Step 4**: *Run SWAT* (same as 2.1.1)
-
-  
-  
-- **Step 5**. *Sensitivity analysis*
-
-  <p align="center">
-    <img src="Figures/sensitivity/Fig_22.png" width=100% title="hover text">
-  </p>
+**General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_21.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr;  [3. Run SWAT](Figures/sensitivity/Fig_3.png) &rarr;  [4.2. Sensitivity analysis](Figures/sensitivity/Fig_22.png)
 
 ### 2.1.3. Sensi_(from_userDefined_package)
 
