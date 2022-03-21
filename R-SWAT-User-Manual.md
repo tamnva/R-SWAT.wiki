@@ -58,7 +58,7 @@ runApp("RSWAT_folder")
 - Step 2: *Parameter sampling with "Sensi_Cali(uniform_Latin_Hypercube_Sampling". The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data) and paste to the Table in this Figure. Rows and columns can be added/removed if required.*
 
   <p align="center">
-    <img src="Figures/sensitivity/Fig_2_1.png" width=100% title="hover text">
+    <img src="Figures/sensitivity/Fig_2.png" width=100% title="hover text">
   </p>
 
 - Step 3: *Run SWAT. Here we need to define model output for extraction, which is streamflow at the catchment outlet (in the file 'watout.dat' and column 4)*
@@ -94,7 +94,7 @@ runApp("RSWAT_folder")
 - **Step 2**: *Parameter sampling. The parameter Table can be copied from [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data)*
 
   <p align="center">
-    <img src="Figures/sensitivity/Fig_2.2.png" width=100% title="hover text">
+    <img src="Figures/sensitivity/Fig_21.png" width=100% title="hover text">
   </p>
 
 - **Step 3**: *Objective function (same as 2.2.1)*
@@ -108,7 +108,7 @@ runApp("RSWAT_folder")
 - **Step 5**. *Sensitivity analysis*
 
   <p align="center">
-    <img src="Figures/sensitivity/Fig_2.3.png" width=100% title="hover text">
+    <img src="Figures/sensitivity/Fig_22.png" width=100% title="hover text">
   </p>
 
 ### 2.2.3. Sensi_(from_userDefined_package)
@@ -147,7 +147,7 @@ requiredPackages <- c('foreach',         # version >= 1.5.2
 - Step 3: Parameter sampling
 
 <p align="center">
-  <img src="Figures/sensitivity/Fig_3.1.png" width=100% title="hover text">
+  <img src="Figures/sensitivity/Fig_31.png" width=100% title="hover text">
 </p>
 
 The input R commands can be copied from the text below
@@ -176,7 +176,7 @@ We used keywords to pass user setting with *R-SWAT* to the sensitivity function
 - Step 6: Sensitivity analysis (please see the )
 
   <p align="center">
-    <img src="Figures/sensitivity/Fig_3.2.png" width=100% title="hover text">
+    <img src="Figures/sensitivity/Fig_32.png" width=100% title="hover text">
   </p>
 
 
