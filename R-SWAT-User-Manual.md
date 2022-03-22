@@ -82,7 +82,7 @@ sobol_indices(Y = sensCaliObject, N = 4, params = paste("X", 1:nParam, sep = "")
 
 ### 2.2.3. Cali_(from_hydroPSO_package)
 
-- **Problem description**: Similar to 2.2.1 but using the Particle Swarm Optimisation (PSO) algorithm ([Zambrano-Bigiarinia & Rojas, 2013](https://doi.org/10.1016/j.envsoft.2013.01.004)) and the number of iterations (maxit * 40) = 40 or maxit = 1.
+- **Problem description**: Similar to 2.2.1 but using the Particle Swarm Optimisation (PSO) algorithm ([Zambrano-Bigiarinia & Rojas, 2013](https://doi.org/10.1016/j.envsoft.2013.01.004)) and the number of iterations (maxit * 40) = 40 or maxit = 1
 
 - **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_31.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/sensitivity/Fig_32.png)
 
