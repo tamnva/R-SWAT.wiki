@@ -122,7 +122,7 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 
 ### 3.8. Read_User_Parameter_File
 
-- **Problem description**: Same as 3.1 but the parameter set is read from the external file, the parameter set file is [bestPar.txt](datas/bestPar.txt)
+- **Problem description**: Same as 3.1 but the parameter set is read from the external file, the parameter set file is [bestPar.txt](data/bestPar.txt)
 - **General procedure**:  [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_81.png)  &rarr; [3. Run SWAT](Figures/calibration/Fig_62.png) &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_82.png)
 
 ## 4. Extract user define output(s) - userReadSwatOutput
