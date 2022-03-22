@@ -122,12 +122,20 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 
 ### 3.8. Read_User_Parameter_File
 
-- **Problem description**: Same as 3.1 but the parameter set is read from the external file, the parameter set file is [bestPar.txt](data/bestPar.txt)
+- **Problem description**: Same as 3.1 but the parameter set is read from the external file, the parameter set file is [bestPar.txt](data/bestPar.txt) (only 9 parameter sets/iterations)
 - **General procedure**:  [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_81.png)  &rarr; [3. Run SWAT](Figures/calibration/Fig_62.png) &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_82.png)
 
 ## 4. Extract user define output(s) - userReadSwatOutput
 
-- **Problem description**: Extract user defined outputs with the option "userReadSwatOutput" in (4. Run SWAT => 1. Define user output for extraction). The user defined outputs in this case, for example, are "SED_INtons" "SED_OUTtons" in the file "output.sed". 
+- **Problem description**: Perform model calibration for monthly streamflow at the catchment outlet using GLUE approach ([Beven and Binley, 1992](https://doi.org/10.1002/hyp.3360060305)). The parameters used for calibration and their ranges are in this file [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data). The calibration period is from 01.2001 - 12.2006. The objective function is NSE, behavioral threshold is 0.5, the number of iterations is 50.  
+- **General procedure**: 1. Identify where the data is stored &rarr; 2. modify the file [./R/userReadSwatOutput.R](https://github.com/tamnva/R-SWAT/tree/master/R) &rarr; 3. Run R-SWAT
+  1. Identify where the data is stored. In this example, we know that the "watout.dat" file contains the streamflow at the catchment outlet in a DAILY time step (download the TxtInOut folder and copy/paste the executable in this folder, run SWAT to explore the watout.dat file). Here is the [watout.dat](data/watout.dat) file 
+
+
+
+
+
+
 
 ## 5. User-defined objective function - userObjFunction
 
