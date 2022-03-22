@@ -24,7 +24,7 @@ library(shiny)
 runGitHub("R-SWAT", "tamnva")
 ```
 ### 1.3. Third approach 
-Not recommend for the first time using R-SWAT, only step 5 is required for the next time you run R-SWAT
+Not [recommend](https://www.ufz.de/index.php?en=46415) for the first time using R-SWAT, only step 5 is required for the next time you run R-SWAT
 
 - Step 1-4: identical to Steps 1-2 in the first approach. These steps are optional, required only if R and RStudio has not been installed or R-SWAT has not been download to your local computer.
 - Step 5: Open R and run the following commands
@@ -39,7 +39,7 @@ runApp("RSWAT_folder")
 
 ## 2. Illustrative examples
 
-   All of the required data to reproduce these example are in [this folder](https://github.com/tamnva/R-SWAT/tree/master/data)
+   All of the required data to reproduce these example are in [this folder](https://github.com/tamnva/R-SWAT/tree/master/data). If there is any issue, please post it in the [Google group](https://groups.google.com/g/R-SWAT) or [contact me](https://www.ufz.de/index.php?en=46415) directly, I am happy to answer your question.
 ### 2.1. Parameter sensitivity analysis
 
 ### 2.1.1. Sensi_Cali_(uniform_Latin_Hypercube_Sampling)
@@ -56,7 +56,7 @@ runApp("RSWAT_folder")
 
 ### 2.1.3. Sensi_(from_userDefined_package)
 
-- **Problem description**: Same as 2.1.1. but using xx approach from the [sensobol](https://cran.r-project.org/web/packages/sensobol/index.html) package
+- **Problem description**: Same as 2.1.1. but using the Variance-Based Sensitivity Indices (Sobol' indices) from the [sensobol](https://cran.r-project.org/web/packages/sensobol/index.html) package
 
 - **General procedure**: [Add package 'sensobol' to the file "loadPackages.R"](Figures/sensitivity/Fig_30.png) &rarr; [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_31.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png) &rarr; [4.2. Sensitivity analysis](Figures/sensitivity/Fig_32.png)
 - The input R commands can be copied from the text below. "convertRange" is R-SWAT function to convert parameter range from [0,1] to the user-defined range.
@@ -84,15 +84,18 @@ sobol_indices(Y = sensCaliObject, N = 4, params = paste("X", 1:nParam, sep = "")
 
 - **Problem description**: Similar to 2.2.1 but using the Particle Swarm Optimisation (PSO) algorithm ([Zambrano-Bigiarinia & Rojas, 2013](https://doi.org/10.1016/j.envsoft.2013.01.004)) and the number of iterations (maxit * 40) = 40 or maxit = 1
 
-- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_31.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/sensitivity/Fig_32.png)
+- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_31.png)  &rarr; [4.1. Objective function](Figures/calibration/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_32.png)
 
 ### 2.2.4. Cali_(from_nloptr_package)
 
 - **Problem description**: Similar to 2.2.1 but using the Particle Swarm Optimisation (PSO) algorithm ([Zambrano-Bigiarinia & Rojas, 2013](https://doi.org/10.1016/j.envsoft.2013.01.004)) and the number of iterations (maxit * 40) = 40 or maxit = 1.
 
-- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/sensitivity/Fig_41.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/sensitivity/Fig_42.png)
+- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_41.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_42.png)
 
 ### 2.2.5. Cali_(from_optimization_package)
+
+- **Problem description**: Similar to 2.2.1 but using Simulated Annealing ([Corana et al., 1987](https://doi.org/10.1145/29380.29864); [Kirkpatrick et al., 1983](https://doi.org/10.1126/science.220.4598.671); [Pronzato et al., 1984](https://doi.org/10.1016/0378-4754(84)90105-8)) from the optimization package ([Husmann et al., 2022](https://cran.r-project.org/web/packages/optimization/optimization.pdf)). The following command in 2. Parameter sampling will run the model in total 134 times.
+- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_51.png)  &rarr; [4.1. Objective function](Figures/calibration/Fig_52.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_53.png)
 
 ### 2.2.6. Cali_(Dynamically_Dimensioned_Search)
 
@@ -100,6 +103,9 @@ sobol_indices(Y = sensCaliObject, N = 4, params = paste("X", 1:nParam, sep = "")
 
 ### 2.2.8. Read_User_Parameter_File
 
-### 3. Extract user define output(s)
+### 3. Extract user define output(s) - userReadSwatOutput
 
 - **Problem description**: Extract user defined outputs with the option "userReadSwatOutput" in (4. Run SWAT => 1. Define user output for extraction). The user defined outputs in this case, for example, are "SED_INtons" "SED_OUTtons" in the file "output.sed". 
+
+### 4. User-defined objective function - userObjFunction
+
