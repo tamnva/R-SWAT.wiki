@@ -100,10 +100,15 @@ All of the required data to reproduce these example are in [this folder](https:/
 
 ### 3.6. Cali_(Dynamically_Dimensioned_Search)
 
-- **Problem description**: Similar to 3.1 except the followings. Use Dynamically Dimensioned Search ([DDS, Tolson and Shoemaker, 2007]( https://doi.org/10.1029/2005WR004723)), a built-in function in R-SWAT. Run DDS parallel on 3 cores independently (each core 20 runs, the total number of model runs is 3*20 + 3 = 63). In other words, there is no communication of the intermediate results among cores
+- **Problem description 1**: Similar to 3.1 except the followings. Use Dynamically Dimensioned Search ([DDS, Tolson and Shoemaker, 2007]( https://doi.org/10.1029/2005WR004723)), a built-in function in R-SWAT. Run DDS parallel on 3 cores independently (each core 20 runs, the total number of model runs is 3*20 + 3 = 63). In other words, there is no communication of the intermediate results among cores. 
+
 - **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_61.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/calibration/Fig_62.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_63.png)
 
+  (NOTE: Change input field in Step 2. Parameter sampling to "20, 2" if users want to perform following optimization with DDS: *Evaluating the objective function and finding the best parameter set among all cores after each iteration. Assining this best parameter set as an initial parameter set for all cores in the next run*). 
+
 ### 3.7. Cali_(from_userDefined_package)
+
+
 
 ### 3.8. Read_User_Parameter_File
 
