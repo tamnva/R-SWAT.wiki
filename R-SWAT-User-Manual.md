@@ -104,13 +104,25 @@ All of the required data to reproduce these example are in [this folder](https:/
 
 - **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_61.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/calibration/Fig_62.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_63.png)
 
-  (NOTE: Change input field in Step 2. Parameter sampling to "20, 2" if users want to perform following optimization with DDS: *Evaluating the objective function and finding the best parameter set among all cores after each iteration. Assining this best parameter set as an initial parameter set for all cores in the next run*). 
+  (NOTE: Change input field in Step 2. Parameter sampling to "20, 2" if users want to perform following optimization with DDS: *evaluating the objective function and finding the best parameter set among all cores after each iteration; assigning this best parameter set as an initial parameter set for all cores in the next run*). 
 
 ### 3.7. Cali_(from_userDefined_package)
 
+- **Problem description**: Similar to 3.1 except the followings: use the *Global Optimization by Differential Evolution* from the *DEoptim* package ([Ardia et al., 2011](https://journal.r-project.org/archive/2011/RJ-2011-005/RJ-2011-005.pdf); [Ardia et al., 2022](https://cran.r-project.org/web/packages/DEoptim/DEoptim.pdf)) for parameter optimization. Run 5 iteration (itermax = 5) and each 10 simulations (NP = 10) each iteration.
 
+- **General procedure**: [add DEoptim to the requiredPackages in the loadPackages.R file](Figures/calibration/Fig_71.png) &rarr;   [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_72.png)  &rarr; [4.1. Objective function](Figures/sensitivity/Fig_4.png) &rarr; [3. Run SWAT](Figures/calibration/Fig_62.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_73.png)
+
+  
+
+  Copy the following code for step 2. Parameter sampling
+
+```  R
+outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5))
+```
 
 ### 3.8. Read_User_Parameter_File
+
+- Problem description: Perform SWAT simulation with given parameters from external file, return stream
 
 ## 4. Extract user define output(s) - userReadSwatOutput
 
