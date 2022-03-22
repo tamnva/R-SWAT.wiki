@@ -94,10 +94,13 @@ sobol_indices(Y = sensCaliObject, N = 4, params = paste("X", 1:nParam, sep = "")
 
 ### 2.2.5. Cali_(from_optimization_package)
 
-- **Problem description**: Similar to 2.2.1 but using Simulated Annealing ([Corana et al., 1987](https://doi.org/10.1145/29380.29864); [Kirkpatrick et al., 1983](https://doi.org/10.1126/science.220.4598.671); [Pronzato et al., 1984](https://doi.org/10.1016/0378-4754(84)90105-8)) from the optimization package ([Husmann et al., 2022](https://cran.r-project.org/web/packages/optimization/optimization.pdf)). The following command in 2. Parameter sampling will run the model in total 134 times.
+- **Problem description**: Similar to 2.2.1 but using Simulated Annealing ([Corana et al., 1987](https://doi.org/10.1145/29380.29864); [Kirkpatrick et al., 1983](https://doi.org/10.1126/science.220.4598.671); [Pronzato et al., 1984](https://doi.org/10.1016/0378-4754(84)90105-8)) from the optimization package ([Husmann et al., 2022](https://cran.r-project.org/web/packages/optimization/optimization.pdf)). The following command in 2. Parameter sampling will execute the model in total 134 times.
 - **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_51.png)  &rarr; [4.1. Objective function](Figures/calibration/Fig_52.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_53.png)
 
 ### 2.2.6. Cali_(Dynamically_Dimensioned_Search)
+
+- **Problem description**: Similar to 2.2.1 except the followings. Use Dynamically Dimensioned Search ([DDS, Tolson and Shoemaker, 2007]( https://doi.org/10.1029/2005WR004723)), a built-in function in R-SWAT. Run DDS parallel on 3 cores independently (each core 20 runs). In other words, there is no communication of the intermediate results among cores
+- **General procedure**: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/calibration/Fig_51.png)  &rarr; [4.1. Objective function](Figures/calibration/Fig_52.png) &rarr; [3. Run SWAT](Figures/sensitivity/Fig_3.png)&rarr; [4.2. Optimization/Uncertainty](Figures/calibration/Fig_53.png)
 
 ### 2.2.7. Cali_(from_userDefined_package)
 
