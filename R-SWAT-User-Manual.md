@@ -127,18 +127,36 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 
 ## 4. Extract user define output(s) - userReadSwatOutput
 
-- **Problem description**: Perform model calibration for monthly streamflow at the catchment outlet using GLUE approach ([Beven and Binley, 1992](https://doi.org/10.1002/hyp.3360060305)). The parameters used for calibration and their ranges are in this file [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data). The calibration period is from 01.2001 - 12.2006. The objective function is NSE, behavioral threshold is 0.5, the number of iterations is 50.  
+### 4.1. Example 1
+
+- **Problem description**: Perform model calibration for monthly streamflow at the catchment outlet using GLUE approach ([Beven and Binley, 1992](https://doi.org/10.1002/hyp.3360060305)). The parameters used for calibration and their ranges are in this file [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data). The calibration period is from 01.2001 - 12.2006. The objective function is NSE, behavioral threshold is 0.5, the number of iterations is 20.  
 - **General procedure**: 1. Identify where the data is stored &rarr; 2. modify the file [./R/userReadSwatOutput.R](https://github.com/tamnva/R-SWAT/tree/master/R) &rarr; 3. Prepared corresponding observed data file &rarr; 4. Run R-SWAT
   1. Identify where the data are stored. In this example, we know that the "watout.dat" file contains the streamflow at the catchment outlet in a DAILY time step (download the TxtInOut folder and copy/paste the executable in this folder, run SWAT to explore the watout.dat file). Here is the [watout.dat](data/watout.7z) file (please UNZIP this file). This is a [screenshot](Figures/userReadSwatOutput/Fig_11.png) of the watout.dat file
-  2. Here is the modified userReadSwatOutput.R file with detailed explanation. Please UNZIP this file and replace the file /R/userReadSwatOutput.R. 
-  3. The data after extraction will have a length of 72 (this is also the number of month from 01.2001 - 12.2006). The observed data file for calibration should have a same length, here is a the [observed data file](data/obs_var_1.7z) for calibration (please UNIZIP this file)
-  3. run R-SWAT: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/userReadSwatOutput/Fig_12.png)  &rarr; [3. Run SWAT](Figures/userReadSwatOutput/Fig_13.png) &rarr; [4.1. Objective function](Figures/userReadSwatOutput/Fig_14.png) &rarr; [4.2. Optimization/Uncertainty](Figures/userReadSwatOutput/Fig_15.png)
+  2. Here is the modified [userReadSwatOutput.R](data/userReadSwatOutput_Example1.7z) file with detailed explanation. Please UNZIP this file and replace the file /R/userReadSwatOutput.R. Please ALWAYS checking your code if it works before using for R-SWAT.
+  3. The data after extraction will have a length of 72 (this is also the number of month from 01.2001 - 12.2006). The observed data file for calibration should have a same length, here is a the [observed data file](data/obs_var_11.7z) for calibration (please UNIZIP this file)
+  3. run R-SWAT: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/userReadSwatOutput/Fig_12.png)  &rarr; [3. Run SWAT](Figures/userReadSwatOutput/Fig_13.png) &rarr; [4.1. Objective function](Figures/userReadSwatOutput/Fig_14.png) &rarr; [4.2. Optimization/Uncertainty](Figures/userReadSwatOutput/Fig_15.png) (Note: the lowest NSE is 0.89, therefore, the behavioral threshold given above is automatically satisfied).
 
+### 4.2. Example 2
 
-
-
-
-
+- **Problem description**: Same Example 1 calibrate for both monthly streamflow and sediment at the catchment outlet
+- **General procedure**: 1. Identify where the data is stored &rarr; 2. modify the file [./R/userReadSwatOutput.R](https://github.com/tamnva/R-SWAT/tree/master/R) &rarr; 3. Prepared corresponding observed data file &rarr; 4. Run R-SWAT.
+  1. Identify where the data are stored. In this example, we know that the "watout.dat" file contains the streamflow and sediment loading (tons/month) at the catchment outlet in a DAILY time step (download the TxtInOut folder and copy/paste the executable in this folder, run SWAT to explore the watout.dat file). Here is the [watout.dat](data/watout.7z) file (please UNZIP this file). This is a [screenshot](Figures/userReadSwatOutput/Fig_11.png) of the watout.dat file
+  2. Here is the modified [userReadSwatOutput.R](data/userReadSwatOutput_Example2.7z) file with detailed explanation. Please UNZIP this file and replace the file /R/userReadSwatOutput.R. Please ALWAYS checking your code if it works before using for R-SWAT.
+  3. The data after extraction will have a length of 72 (this is also the number of month from 01.2001 - 12.2006). The observed data file for calibration should have a same length, here is a the [observed data file](data/obs_var_12.7z) for calibration (please UNIZIP this file).
+  4. run R-SWAT: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/userReadSwatOutput/Fig_21.png)  &rarr; [3. Run SWAT](Figures/userReadSwatOutput/Fig_13.png) &rarr; [4.1. Objective function](Figures/userReadSwatOutput/Fig_22.png) &rarr; [4.2. Optimization/Uncertainty](Figures/userReadSwatOutput/Fig_23.png) (Note: the lowest NSE is 0.89, therefore, the behavioral threshold given above is automatically satisfied).
 
 ## 5. User-defined objective function - userObjFunction
+
+### 5.1. Using modified NSE for model calibration/sensitivity analysis
+
+- **Problem description**: Parameter calibration for streamflow ([./data/obs_var_1.txt](https://github.com/tamnva/R-SWAT/tree/master/data)) at the catchment outlet with parameter generated by Uniform Latin Hypercube sampling (50 iterations). The parameters subjected to calibration analysis are in the file [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data). The number of iterations (model runs) is 20. Use (NSE +  ln(NSE))/2  as the objective function.
+- **General procedure**: First modified the file [userObjFunction.R](https://github.com/tamnva/R-SWAT/tree/master/R) ([here is the modified file](data/userReadSwatOutput_Example1.7z)) &rarr; [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/userObjFunction/Fig_11.png) &rarr; [3. Run SWAT](Figures/userObjFunction/Fig_12.png) &rarr; [4.1. Objective function](Figures/userObjFunction/Fig_13.png) &rarr; [4.2. Optimization/Uncertainty](Figures/userObjFunction/Fig_14.png)
+
+
+
+
+
+
+
+
 
