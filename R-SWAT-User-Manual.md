@@ -159,23 +159,23 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 
 ## 6. Visualization
 
-### 6.1. Watout.dat
+### 6.1. watout.dat
 
 - Data for visualization: [watout.dat](data/watout.7z) file and [observed data](data/obs_var_14.7z)
-- Here is the [screen shot](Figures/visual/Fig_11.png) of the result 
+- Here is a [screen shot](Figures/visual/Fig_11.png) of the result 
 
 ### 6.2. output.hru
 
 - Data for visualization: [TxtInOut](https://github.com/tamnva/R-SWAT/tree/master/data) files and [hru shape file](https://github.com/tamnva/R-SWAT/tree/master/data/Watershed/Shapes)
-- Here is the [screen shot](Figures/visual/Fig_11.png) of the result 
+- Here is a [screen shot](Figures/visual/Fig_12.png) of the result 
 
 ### 6.3. output.rch
 
 - Data for visualization: file.cio in the [TxtInOut](https://github.com/tamnva/R-SWAT/tree/master/data) folder,  [observed data](data/obs_var_14.7z), and [output.rch](data/output_rch.7z) file
-- Here is the [screen shot](Figures/visual/Fig_13.png) of the result 
+- Here is a [screen shot](Figures/visual/Fig_13.png) of the result 
 
 ### 6.4. output.sub
 
 - Data for visualization: Subbasin shape file can be [found here](https://github.com/tamnva/R-SWAT/tree/master/data/Watershed/Shapes), [TxtInOut](data/TxtInOut.7z) files
-- Here is the [screen shot](Figures/visual/Fig_14.png) of the result 
+- Here is a [screen shot](Figures/visual/Fig_14.png) of the result 
 
