@@ -128,8 +128,11 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 ## 4. Extract user define output(s) - userReadSwatOutput
 
 - **Problem description**: Perform model calibration for monthly streamflow at the catchment outlet using GLUE approach ([Beven and Binley, 1992](https://doi.org/10.1002/hyp.3360060305)). The parameters used for calibration and their ranges are in this file [./data/parameter_range.csv](https://github.com/tamnva/R-SWAT/tree/master/data). The calibration period is from 01.2001 - 12.2006. The objective function is NSE, behavioral threshold is 0.5, the number of iterations is 50.  
-- **General procedure**: 1. Identify where the data is stored &rarr; 2. modify the file [./R/userReadSwatOutput.R](https://github.com/tamnva/R-SWAT/tree/master/R) &rarr; 3. Run R-SWAT
-  1. Identify where the data is stored. In this example, we know that the "watout.dat" file contains the streamflow at the catchment outlet in a DAILY time step (download the TxtInOut folder and copy/paste the executable in this folder, run SWAT to explore the watout.dat file). Here is the [watout.dat](data/watout.7z) file (please UNZIP this file)
+- **General procedure**: 1. Identify where the data is stored &rarr; 2. modify the file [./R/userReadSwatOutput.R](https://github.com/tamnva/R-SWAT/tree/master/R) &rarr; 3. Prepared corresponding observed data file &rarr; 4. Run R-SWAT
+  1. Identify where the data are stored. In this example, we know that the "watout.dat" file contains the streamflow at the catchment outlet in a DAILY time step (download the TxtInOut folder and copy/paste the executable in this folder, run SWAT to explore the watout.dat file). Here is the [watout.dat](data/watout.7z) file (please UNZIP this file). This is a [screenshot](Figures/userReadSwatOutput/Fig_11.png) of the watout.dat file
+  2. Here is the modified userReadSwatOutput.R file with detailed explanation. Please UNZIP this file and replace the file /R/userReadSwatOutput.R. 
+  3. The data after extraction will have a length of 72 (this is also the number of month from 01.2001 - 12.2006). The observed data file for calibration should have a same length, here is a the [observed data file](data/obs_var_1.7z) for calibration (please UNIZIP this file)
+  3. run R-SWAT: [1. General Setting](Figures/sensitivity/Fig_1.png) &rarr; [2. Parameter sampling](Figures/userReadSwatOutput/Fig_12.png)  &rarr; [3. Run SWAT](Figures/userReadSwatOutput/Fig_13.png) &rarr; [4.1. Objective function](Figures/userReadSwatOutput/Fig_14.png) &rarr; [4.2. Optimization/Uncertainty](Figures/userReadSwatOutput/Fig_15.png)
 
 
 
