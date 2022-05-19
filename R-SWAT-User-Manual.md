@@ -177,5 +177,11 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 ### 6.4. output.sub
 
 - Data for visualization: Subbasin shape file can be [found here](https://github.com/tamnva/R-SWAT/tree/master/data/Watershed/Shapes), [TxtInOut](data/TxtInOut.7z) files
-- Here is a [screen shot](Figures/visual/Fig_14.png) of the result 
+- Here is a [screen shot](Figures/visual/Fig_14.png) of the result.
+
+## 7. Other ultilities
+
+### 7.1. Extracting model outputs that are not used for calibration
+
+- Problem description: In some cases, if we want to extract model outputs that are not used for calibration or validation, in this case, simply put the values of the variables as NA (meaning not available). So the objective function will not use these values. [In this example](Figures/otherUltilities/Fig_71.png), I calibrate the model for outflows from Reach 1 and want to see how the outflow from Reach 2 looks like (but not calibrate the model for outflows from Reach 2)
 
