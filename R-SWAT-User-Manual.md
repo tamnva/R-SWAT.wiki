@@ -189,4 +189,4 @@ outDEoptim <- DEoptim(SWAT, minCol, maxCol, DEoptim.control(NP = 10, itermax = 5
 
 ### 8.1. Evaluating the  function for updating SWAT input  files with a new parameter set
 
-- In this [GitHub branch](https://github.com/tamnva/R-SWAT/tree/check_R_SWAT_TxtInOut_Edit_Function), we demonstrate that R-SWAT can correctly updates SWAT input files with a given parameter sets
+- In this [updated TxtInOut files with new parameter values](data/check_R-SWAT_TxtInOut_Edit_Function.7z), we demonstrate that R-SWAT can correctly update SWAT input files with a given parameter set. The source code used in this example (R-SWAT version 1.0.0) and the original TxtInOut can be [downloaded here](https://github.com/tamnva/R-SWAT/archive/refs/tags/v1.0.0.zip)
